@@ -1,0 +1,14 @@
+[Unit]
+Description=Start Claude Code remote-control sessions in tmux
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Paths are filled in by install.sh
+ExecStart=@START@
+ExecStop=@STOP@
+
+[Install]
+WantedBy=default.target
