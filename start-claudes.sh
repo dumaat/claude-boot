@@ -53,7 +53,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
 
   mkdir -p "$dir" 2>/dev/null || true
   tmux new-session -d -s "$name" -c "$dir" \
-    "while true; do '$CLAUDE_BIN' remote-control --name '$name'; \
+    "while true; do '$CLAUDE_BIN' remote-control --name '$name' --spawn=same-dir; \
      echo '[claude-boot] claude exited (code '\$?'), restarting in 5s...'; sleep 5; done"
 
   echo "claude-boot: started session '$name' in '$dir'"

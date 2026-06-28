@@ -41,11 +41,15 @@ Edit `~/.config/claude-boot/claudes.conf`. One line per session:
 # SESSION_NAME   [WORKING_DIR]   (dir defaults to $HOME, supports ~)
 main    ~
 work    ~/projects/work
-fnn     ~/fnn-lnet
 ```
 
 Add a line to start another Claude; remove one to stop it from starting.
 Re-run `systemctl --user restart claude-boot.service` to apply.
+
+> **Workspace trust:** each working directory must be trusted by Claude Code
+> first. Run `claude` in it once and accept the trust dialog, or the session
+> fails to start with "Workspace not trusted". (Spawn mode is pinned to
+> `same-dir` automatically, so that prompt won't block boot.)
 
 ## Commands
 
